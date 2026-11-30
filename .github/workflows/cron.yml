@@ -1,0 +1,19 @@
+# Runs the planned tasks of your bots. Vercel's free plan only allows a daily cron, so this pings the app instead.
+# Set two repository secrets: APP_URL (https://your-app.vercel.app) and CRON_SECRET (same value as in Vercel).
+# GitHub runs schedules at best every 5 minutes and sometimes later; any other timer that calls the URL works too.
+name: planned-tasks
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run due tasks
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then echo "APP_URL or CRON_SECRET not set, skipping"; exit 0; fi
+          curl -sS -m 70 -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron"
