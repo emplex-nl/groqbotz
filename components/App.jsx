@@ -3,7 +3,7 @@
 import { UserButton } from '@clerk/nextjs';
 import { ActionIcon, AgentAvatar, Button, ConfigProvider, CopyButton, Drawer, Empty, Skeleton, Tag, TextArea, Tooltip } from '@lobehub/ui';
 import { ChatItem } from '@lobehub/ui/chat';
-import { ArrowUp, Menu, Mic, Moon, PanelLeftClose, Plus, Settings2, Square, SquarePen, Store, Sun, Globe, Clock, Bot, Plug, Bell, BellOff } from 'lucide-react';
+import { ArrowUp, Menu, Mic, Moon, PanelLeftClose, Plus, Settings2, Square, SquarePen, Store, Sun, Globe, Clock, Bot, Plug, Bell, BellOff, Terminal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Toaster } from '@yusufceng1z/ding-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -99,7 +99,7 @@ function Used({ tools, bots }) {
   return (
     <div className="used">{tools.filter((t) => { const k = t.kind + t.label; if (seen.has(k)) return false; seen.add(k); return true; }).map((t, i) => {
       const b = t.kind === 'bot' ? bots.find((x) => x.id === t.botId) : null;
-      return <span className="usedchip" key={i}>{b ? <BotFace bot={b} size={18} /> : (t.kind === 'web' ? <Globe size={13} /> : t.kind === 'browser' ? <Globe size={13} /> : t.kind === 'task' ? <Clock size={13} /> : t.kind === 'made' ? <Bot size={13} /> : <Plug size={13} />)}{t.kind === 'bot' ? `${t.label} geraadpleegd` : t.label}</span>;
+      return <span className="usedchip" key={i}>{b ? <BotFace bot={b} size={18} /> : (t.kind === 'web' ? <Globe size={13} /> : t.kind === 'browser' ? <Globe size={13} /> : t.kind === 'script' ? <Terminal size={13} /> : t.kind === 'task' ? <Clock size={13} /> : t.kind === 'made' ? <Bot size={13} /> : <Plug size={13} />)}{t.kind === 'bot' ? `${t.label} geraadpleegd` : t.label}</span>;
     })}</div>
   );
 }

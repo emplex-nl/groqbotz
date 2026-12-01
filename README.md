@@ -14,6 +14,7 @@ Built by [Emplex](https://emplex.nl). MIT licensed. The interface is in Dutch; t
 - **Planned tasks**: "every morning at 8:00 …", "in 20 minutes …". One-off, daily, weekly or every N minutes. The result lands in the chat, with a push notification.
 - **Marketplace**: 18 ready-made bots, 20 skills and 64 MCP servers (Google Workspace, Notion, Linear, Stripe, GitHub and more), plus your own skills and MCP servers. MCP sign-in uses OAuth 2.1 with dynamic client registration and PKCE.
 - **Browser**: with a Browserbase key each bot gets its own cloud browser. You watch it live in the bot's settings and can click and type yourself, for example to sign in.
+- **Run scripts**: a bot can execute code (Python, JavaScript, SQL and more) in a sandbox to calculate, process data and test what it writes.
 - **Web search** on the GPT-OSS models, **voice input** through Groq Whisper.
 - **Installable app (PWA)** with push notifications, light and dark theme.
 
@@ -60,6 +61,7 @@ The database tables are created on first use; there is no migration step.
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | yes | set to `/sign-in` |
 | `CRON_SECRET` | for planned tasks | protects `/api/cron` |
 | `BROWSERBASE_API_KEY` | for the browser | cloud browser per bot |
+| `ONLINECOMPILER_API_KEY` | for Run scripts | sandboxed code execution ([onlinecompiler.io](https://api.onlinecompiler.io), free plan) |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | for Google MCP servers | a Google Cloud OAuth client (web application) with redirect `https://<your-app>/api/mcp/callback` |
 | `PUSH_CONTACT` | no | `mailto:` address sent with push notifications |
 
@@ -86,7 +88,7 @@ flowchart LR
 
 - **Next.js 15 App Router**, React 19, [Lobe UI](https://ui.lobehub.com) for the components. The page is one client app (`components/App.jsx`); everything else is API routes.
 - **One answer = one turn** (`lib/turn.js`): build the bot's tools, call Groq with streaming, run the tool calls, repeat up to five rounds. The chat route streams it to the browser as NDJSON; the cron route runs the same turn with nobody watching.
-- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, Groq's built-in web search, and every tool of the MCP servers switched on for it.
+- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, `run_script`, Groq's built-in web search, and every tool of the MCP servers switched on for it.
 - **MCP client** (`lib/mcp.js`): Streamable HTTP, https only, private addresses refused, tool schemas trimmed to keep requests small. **OAuth** in `lib/oauth.js`.
 - **Browser** (`lib/browser.js`): Browserbase REST for sessions and the live view, plain Chrome DevTools Protocol over a WebSocket to drive the page. No Playwright.
 - **Data** (`lib/db.js`): tables `bots`, `chats`, `messages`, `addons`, `tasks`, `browsers`, `push_subs`, `app_config`. Every row belongs to a Clerk user id; every route checks it.

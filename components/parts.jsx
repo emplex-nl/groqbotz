@@ -15,7 +15,7 @@ export const api = async (url, opts) => {
   return d;
 };
 export const DEFAULT_AVATAR = { shape: 'lobot', color: 'geekblue' };
-export const EMPTY_BOT = { name: '', emoji: stringifyAgentAvatar(DEFAULT_AVATAR), description: '', system_prompt: '', model: DEFAULT_MODEL, config: { addons: [], team: true, web: false, build: true, tasks: true, browser: false } };
+export const EMPTY_BOT = { name: '', emoji: stringifyAgentAvatar(DEFAULT_AVATAR), description: '', system_prompt: '', model: DEFAULT_MODEL, config: { addons: [], team: true, web: false, build: true, tasks: true, browser: false, scripts: false } };
 
 // A bot's face. `emoji` stores "agent-avatar:<shape>:<color>"; older rows fall back to a look derived from the name.
 export function BotFace({ bot, size = 36, state, live }) {
