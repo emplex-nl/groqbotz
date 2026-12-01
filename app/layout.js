@@ -2,7 +2,6 @@ import '@lobehub/ui/theme.css';
 import '@lobehub/ui/style.css';
 import './globals.css';
 import { ClerkProvider } from '@clerk/nextjs';
-import TopEdge from '@/components/TopEdge';
 
 // statusBarStyle 'default', not 'black-translucent': iOS 27 blurs the top edge of translucent installed apps.
 export const metadata = {
@@ -18,7 +17,7 @@ export default function RootLayout({ children }) {
   return (
     <ClerkProvider>
       <html lang="nl" data-theme="dark" suppressHydrationWarning>
-        <body><TopEdge /><div id="app">{children}</div></body>
+        <body><div className="remove-blur" aria-hidden="true" /><div id="app">{children}</div></body>
       </html>
     </ClerkProvider>
   );

@@ -2,9 +2,8 @@ html,body{height:100%;margin:0;overscroll-behavior:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--lobe-color-bg-layout,#000);color:var(--lobe-color-text,#eee);font-family:-apple-system,Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 [data-theme=dark] body{background:#000}
-/* iOS 27 top-edge blur fix, see components/TopEdge.jsx: page-coloured bar under the app */
-#top-edge{position:fixed;top:5px;left:0;right:0;height:30px;z-index:0;pointer-events:none;background-color:var(--lobe-color-bg-layout,#000)}
-[data-theme=dark] #top-edge{background-color:#000}
+/* iOS 27 blurs the top edge of an installed web app; this invisible fixed strip switches that off. */
+@media (display-mode: standalone){.remove-blur{position:fixed;inset:0 0 auto;height:11px;z-index:2147483647;pointer-events:none;background-color:#fff;-webkit-background-clip:text;background-clip:text}}
 #app{position:relative;z-index:1;height:100%}
 *{box-sizing:border-box;touch-action:manipulation}
 /* 16px in fields: iOS zooms in on anything smaller */
