@@ -1,6 +1,6 @@
 # groqbotz
 
-Host your own AI bots for free. A small, complete chat app in the spirit of Grok's bots: make bots with their own face, instructions and skills, let them work together, give them tools, a browser and a schedule. It runs on free plans only: Groq for the models, Vercel for hosting, Turso for the database and Clerk for login.
+Host your own AI bots for free. A small, complete chat app in the spirit of Grok's bots: make bots with their own face, instructions and skills, let them work together, give them tools, a browser and a schedule. It runs on free plans only: Groq (and optionally OpenRouter) for the models, Vercel for hosting, Turso for the database and Clerk for login.
 
 Built by [Emplex](https://emplex.nl). MIT licensed. The interface is in Dutch; the code and comments are in English.
 
@@ -61,9 +61,25 @@ The database tables are created on first use; there is no migration step.
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | yes | set to `/sign-in` |
 | `CRON_SECRET` | for planned tasks | protects `/api/cron` |
 | `BROWSERBASE_API_KEY` | for the browser | cloud browser per bot |
+| `OPENROUTER_API_KEY` | for OpenRouter models | free, cheap and mid-priced models next to Groq ([openrouter.ai](https://openrouter.ai)) |
+| `NEXT_PUBLIC_MODELS` | no | your own list of selectable models, see below |
 | `ONLINECOMPILER_API_KEY` | for Run scripts | sandboxed code execution ([onlinecompiler.io](https://api.onlinecompiler.io), free plan) |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | for Google MCP servers | a Google Cloud OAuth client (web application) with redirect `https://<your-app>/api/mcp/callback` |
 | `PUSH_CONTACT` | no | `mailto:` address sent with push notifications |
+
+### Models
+
+The models a bot can pick are a plain list in `lib/models.js`. Change it there, or set `NEXT_PUBLIC_MODELS` to a JSON array without touching the code:
+
+```json
+[
+  { "value": "openai/gpt-oss-120b", "label": "GPT-OSS 120B", "hint": "Groq, free" },
+  { "value": "openrouter:google/gemma-4-31b-it:free", "label": "Gemma 4 31B", "hint": "OpenRouter, free" },
+  { "value": "openrouter:anthropic/claude-haiku-5.5", "label": "Claude Haiku 5.5", "hint": "OpenRouter, paid" }
+]
+```
+
+A `value` starting with `openrouter:` goes to OpenRouter (any model id from [openrouter.ai/models](https://openrouter.ai/models)); everything else goes to Groq. The first entry is the default for new bots. The built-in list has three free Groq models, three free OpenRouter models, three cheap and three mid-priced ones. Free OpenRouter models are rate-limited and sometimes busy; paid ones need credits on your OpenRouter account. Web search only works on Groq's GPT-OSS models.
 
 ### Planned tasks need a timer
 

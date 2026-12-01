@@ -49,18 +49,11 @@ function Composer({ bot, busy, onSend, onStop, autoFocus }) {
     <div className="composer">
       <div className="box">
         <TextArea value={text} onChange={(e) => setText(val(e))} onKeyDown={onKey} autoFocus={autoFocus} variant="borderless"
-          placeholder={rec === 'recording' ? 'Luisteren…' : `Vraag ${bot.name} iets`} autoSize={{ minRows: 1, maxRows: 8 }} />
-        <div className="bar">
-          <span style={{ flex: 1 }} />
-          {rec === 'recording' && <span className="rec"><i />opname</span>}
-          {rec === 'transcribing' && <span className="rec">uitschrijven…</span>}
-          <Tooltip title={rec === 'recording' ? 'Stop opname' : 'Inspreken'}>
-            <span><ActionIcon icon={rec === 'recording' ? Square : Mic} active={rec === 'recording'} loading={rec === 'transcribing'} onClick={rec === 'recording' ? stopRec : startRec} /></span>
-          </Tooltip>
-          {busy
-            ? <Button shape="circle" icon={<Square size={16} />} onClick={onStop} aria-label="Stop" />
-            : <Button type="primary" shape="circle" icon={<ArrowUp size={18} />} disabled={!text.trim()} onClick={send} aria-label="Stuur" />}
-        </div>
+          placeholder={rec === 'recording' ? 'Luisteren…' : rec === 'transcribing' ? 'Uitschrijven…' : `Vraag ${bot.name} iets`} autoSize={{ minRows: 1, maxRows: 6 }} />
+        <span className="btn"><ActionIcon icon={rec === 'recording' ? Square : Mic} title={rec === 'recording' ? 'Stop opname' : 'Inspreken'} active={rec === 'recording'} loading={rec === 'transcribing'} onClick={rec === 'recording' ? stopRec : startRec} /></span>
+        <span className="btn">{busy
+          ? <Button shape="circle" icon={<Square size={16} />} onClick={onStop} aria-label="Stop" />
+          : <Button type="primary" shape="circle" icon={<ArrowUp size={18} />} disabled={!text.trim()} onClick={send} aria-label="Stuur" />}</span>
       </div>
     </div>
   );

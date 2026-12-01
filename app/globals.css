@@ -44,10 +44,11 @@ input,textarea,select{font-size:16px!important}
 .botcard:hover,.botcard.on{background:var(--gb-softer);border-color:var(--lobe-color-border,rgba(128,128,128,.35))}
 .composer{width:min(780px,100%);margin:0 auto;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
 .home .composer{padding:0}
-.box{border:1px solid var(--gb-line);border-radius:26px;background:var(--gb-softer);padding:8px 8px 8px 16px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.box{border:1px solid var(--gb-line);border-radius:24px;background:var(--gb-softer);padding:4px 5px 4px 16px;display:flex;align-items:flex-end;gap:4px;transition:border-color .15s}
 .box:focus-within{border-color:var(--lobe-color-border,rgba(128,128,128,.4))}
-.box textarea{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:8px 0!important;resize:none}
-.box .bar{display:flex;align-items:center;gap:6px}
+.box>:first-child{flex:1;min-width:0}
+.box textarea{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:8px 0!important;resize:none;min-height:0}
+.box .btn{flex:none;height:36px;display:flex;align-items:center;margin-bottom:2px}
 .rec{display:inline-flex;align-items:center;gap:8px;font-size:13px;opacity:.8}
 .rec i{width:8px;height:8px;border-radius:50%;background:#ff4d4f;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
@@ -86,3 +87,7 @@ input,textarea,select{font-size:16px!important}
 .live{width:100%;aspect-ratio:16/10;border:1px solid var(--gb-line);border-radius:12px;background:#000;display:block}
 .dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:#3b82f6;margin-left:7px;vertical-align:middle}
 .tabscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabscroll::-webkit-scrollbar{display:none}.tabscroll>*{width:max-content;min-width:100%}.tabscroll *{flex-shrink:0;white-space:nowrap}
+/* Top bars stay in view, also when the keyboard pushes the page. */
+.top,.pagehead{position:sticky;top:0;z-index:4;background:var(--lobe-color-bg-layout,#fff);flex:none}
+[data-theme=dark] .top,[data-theme=dark] .pagehead{background:#000}
+.composer{flex:none}

@@ -83,7 +83,7 @@ export default function Settings({ bot, addons, botCount, autoAdd, onBack, onSav
       <div className="setcard"><div className="sett" style={{ padding: '4px 4px 4px' }}>Instructies</div><div className="seth" style={{ padding: '0 4px 10px' }}>Hoe gedraagt deze bot zich? Toon, taal, wat wel en niet.</div>
         <TextArea value={f.system_prompt} onChange={set('system_prompt')} placeholder="Je bent…" autoSize={{ minRows: 7, maxRows: 18 }} maxLength={4000} />
       </div>
-      <div className="setcard"><Row stack title="Model" hint="Slim is trager, snel is korter van stof."><Select value={f.model} onChange={(v) => setF((p) => ({ ...p, model: v }))} options={MODELS.map((m) => ({ value: m.value, label: `${m.label} · ${m.hint}` }))} style={{ minWidth: 220 }} /></Row></div>
+      <div className="setcard"><Row stack title="Model" hint="Gratis modellen hebben limieten; goedkoop en midden kosten tegoed bij OpenRouter."><Select value={f.model} onChange={(v) => setF((p) => ({ ...p, model: v }))} options={MODELS.map((m) => ({ value: m.value, label: `${m.label} · ${m.hint}` }))} style={{ minWidth: 220 }} /></Row></div>
     </>),
     kunnen: (<>
       <div className="setcard">
