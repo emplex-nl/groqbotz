@@ -1,9 +1,9 @@
 'use client';
 
-import { Baby, Briefcase, Code, FileText, FlaskConical, GraduationCap, Languages, Link, ListChecks, ListOrdered, Mail, MessageCircleQuestion, Plug, Ruler, Scale, ScanSearch, Scissors, ShieldCheck, Smile, Sparkles, Table, Target } from 'lucide-react';
+import { Baby, Briefcase, Bug, Lightbulb, Code, FileText, FlaskConical, GraduationCap, Languages, Link, ListChecks, ListOrdered, Mail, MessageCircleQuestion, Plug, Ruler, Scale, ScanSearch, Scissors, ShieldCheck, Smile, Sparkles, Table, Target } from 'lucide-react';
 import { useState } from 'react';
 
-const LUCIDE = { Baby, Briefcase, Code, FileText, FlaskConical, GraduationCap, Languages, Link, ListChecks, ListOrdered, Mail, MessageCircleQuestion, Ruler, Scale, ScanSearch, Scissors, ShieldCheck, Smile, Table, Target };
+const LUCIDE = { Baby, Briefcase, Bug, Lightbulb, Code, FileText, FlaskConical, GraduationCap, Languages, Link, ListChecks, ListOrdered, Mail, MessageCircleQuestion, Ruler, Scale, ScanSearch, Scissors, ShieldCheck, Smile, Table, Target };
 
 // Icon of a skill or MCP server. "logo:<domain>" shows that service's own icon, "lucide:<Name>" a line icon;
 // anything else (older rows, own add-ons, a logo that fails to load) gets a generic one. No emoji.

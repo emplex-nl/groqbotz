@@ -91,3 +91,10 @@ input,textarea,select{font-size:16px!important}
 .top,.pagehead{position:sticky;top:0;z-index:4;background:var(--lobe-color-bg-layout,#fff);flex:none}
 [data-theme=dark] .top,[data-theme=dark] .pagehead{background:#000}
 .composer{flex:none}
+.composer{position:relative}
+.sugg{position:absolute;left:14px;right:14px;bottom:calc(100% + 6px);z-index:6;border:1px solid var(--gb-line);border-radius:16px;padding:5px;background:var(--lobe-color-bg-elevated,#fff);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+[data-theme=dark] .sugg{background:#141414}
+.home .sugg{left:0;right:0;text-align:left}
+.sg{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:11px;cursor:pointer;min-width:0}
+.sg.on,.sg:hover{background:var(--gb-soft)}
+.sg .tx{min-width:0}.sg .t{font-weight:550;font-size:14px}.sg .d{font-size:12px;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -3,25 +3,41 @@
 import { UserButton } from '@clerk/nextjs';
 import { ActionIcon, AgentAvatar, Button, ConfigProvider, CopyButton, Drawer, Empty, Skeleton, Tag, TextArea, Tooltip } from '@lobehub/ui';
 import { ChatItem } from '@lobehub/ui/chat';
-import { ArrowUp, Menu, Mic, Moon, PanelLeftClose, Plus, Settings2, Square, SquarePen, Store, Sun, Globe, Clock, Bot, Plug, Bell, BellOff, Terminal } from 'lucide-react';
+import { ArrowUp, Menu, Mic, Moon, PanelLeftClose, Plus, Settings2, Square, SquarePen, Store, Sun, Globe, Clock, Bot, Plug, Bell, BellOff, Terminal, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Toaster } from '@yusufceng1z/ding-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SUGGESTIONS } from '@/lib/models';
 import Settings from './Settings';
 import Shop from './Shop';
+import { AddonIcon } from './icons';
 import { toast, BotFace, EMPTY_BOT, api, val } from './parts';
 
 // The model's web search leaves citation marks like 【1†L8-L10】 in the text; they mean nothing to the reader.
 const tidy = (t) => String(t || '').replace(/【[^】]*】/g, '').replace(/ +([.,;:!?])/g, '$1');
 
 // Text box with voice input (Groq Whisper) and send/stop.
-function Composer({ bot, busy, onSend, onStop, autoFocus }) {
+function Composer({ bot, busy, onSend, onStop, autoFocus, bots = [], skills = [] }) {
   const [text, setText] = useState('');
   const [rec, setRec] = useState('idle'); // idle | recording | transcribing
   const media = useRef(null);
+  const [pick, setPick] = useState(0);
+  const [closed, setClosed] = useState('');
   const send = () => { const t = text.trim(); if (!t || busy) return; setText(''); onSend(t); };
-  const onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } };
+  // "@" tags another bot, "$" calls a skill: suggest names while the last word starts with one of them.
+  const m = /(^|\s)([@$])([^\s@$]*)$/.exec(text);
+  const q = m ? m[3].toLowerCase() : '';
+  const sugg = m && closed !== text ? (m[2] === '@' ? bots.filter((b) => b.id !== bot.id).map((b) => ({ key: b.id, name: b.name, hint: b.description, bot: b })) : skills.map((k) => ({ key: k.id, name: k.name, hint: k.description, icon: k.icon })))
+    .filter((x) => x.name.toLowerCase().includes(q)).slice(0, 6) : [];
+  const choose = (x) => { setText(text.slice(0, text.length - m[3].length) + x.name + ' '); setPick(0); };
+  const onKey = (e) => {
+    if (sugg.length) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setPick((p) => (p + (e.key === 'ArrowDown' ? 1 : sugg.length - 1)) % sugg.length); return; }
+      if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Tab') { e.preventDefault(); choose(sugg[Math.min(pick, sugg.length - 1)]); return; }
+      if (e.key === 'Escape') { setClosed(text); return; }
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); }
+  };
   const startRec = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -47,9 +63,15 @@ function Composer({ bot, busy, onSend, onStop, autoFocus }) {
   const stopRec = () => { media.current?.state === 'recording' && media.current.stop(); };
   return (
     <div className="composer">
+      {sugg.length > 0 && (
+        <div className="sugg">{sugg.map((x, i) => (
+          <div key={x.key} className={`sg${i === Math.min(pick, sugg.length - 1) ? ' on' : ''}`} onMouseDown={(e) => { e.preventDefault(); choose(x); }}>
+            {x.bot ? <BotFace bot={x.bot} size={26} /> : <AddonIcon icon={x.icon} kind="skill" size={26} />}
+            <div className="tx"><div className="t">{m[2]}{x.name}</div>{x.hint && <div className="d">{x.hint}</div>}</div>
+          </div>))}</div>)}
       <div className="box">
         <TextArea value={text} onChange={(e) => setText(val(e))} onKeyDown={onKey} autoFocus={autoFocus} variant="borderless"
-          placeholder={rec === 'recording' ? 'Luisteren…' : rec === 'transcribing' ? 'Uitschrijven…' : `Vraag ${bot.name} iets`} autoSize={{ minRows: 1, maxRows: 6 }} />
+          placeholder={rec === 'recording' ? 'Luisteren…' : rec === 'transcribing' ? 'Uitschrijven…' : `Vraag ${bot.name} iets, @bot of $skill`} autoSize={{ minRows: 1, maxRows: 6 }} />
         <span className="btn"><ActionIcon icon={rec === 'recording' ? Square : Mic} title={rec === 'recording' ? 'Stop opname' : 'Inspreken'} active={rec === 'recording'} loading={rec === 'transcribing'} onClick={rec === 'recording' ? stopRec : startRec} /></span>
         <span className="btn">{busy
           ? <Button shape="circle" icon={<Square size={16} />} onClick={onStop} aria-label="Stop" />
@@ -92,7 +114,7 @@ function Used({ tools, bots }) {
   return (
     <div className="used">{tools.filter((t) => { const k = t.kind + t.label; if (seen.has(k)) return false; seen.add(k); return true; }).map((t, i) => {
       const b = t.kind === 'bot' ? bots.find((x) => x.id === t.botId) : null;
-      return <span className="usedchip" key={i}>{b ? <BotFace bot={b} size={18} /> : (t.kind === 'web' ? <Globe size={13} /> : t.kind === 'browser' ? <Globe size={13} /> : t.kind === 'script' ? <Terminal size={13} /> : t.kind === 'task' ? <Clock size={13} /> : t.kind === 'made' ? <Bot size={13} /> : <Plug size={13} />)}{t.kind === 'bot' ? `${t.label} geraadpleegd` : t.label}</span>;
+      return <span className="usedchip" key={i}>{b ? <BotFace bot={b} size={18} /> : (t.kind === 'web' ? <Globe size={13} /> : t.kind === 'browser' ? <Globe size={13} /> : t.kind === 'script' ? <Terminal size={13} /> : t.kind === 'skill' ? <Sparkles size={13} /> : t.kind === 'task' ? <Clock size={13} /> : t.kind === 'made' ? <Bot size={13} /> : <Plug size={13} />)}{t.kind === 'bot' ? `${t.label} geraadpleegd` : t.label}</span>;
     })}</div>
   );
 }
@@ -237,6 +259,7 @@ function Shell() {
     }
   };
 
+  const skillList = addons.filter((a) => a.kind === 'skill');
   const sideProps = { bots, bot, view, theme, setTheme, unread, push, onPush: togglePush, onBot: pickBot, onNewBot: () => openSettings(EMPTY_BOT), onMarket: () => openMarket() };
   const home = view === 'chat' && bot && !msgs.length;
   const burger = <span className="burger"><ActionIcon icon={Menu} title="Menu" onClick={openMenu} /></span>;
@@ -267,7 +290,7 @@ function Shell() {
               <BotFace bot={bot} size={96} live />
               <h1>{bot.name}</h1>
               {bot.description && <div className="sub">{bot.description}</div>}
-              <Composer bot={bot} busy={busy} onSend={send} onStop={() => abort.current?.abort()} autoFocus />
+              <Composer bot={bot} busy={busy} onSend={send} onStop={() => abort.current?.abort()} autoFocus bots={bots} skills={skillList} />
               <div className="chips">{SUGGESTIONS.map((s) => <Button key={s} shape="round" size="small" onClick={() => send(s)}>{s}</Button>)}</div>
             </div>
           )}
@@ -281,7 +304,7 @@ function Shell() {
                     actions={m.content && !m.loading ? <CopyButton content={tidy(m.content)} /> : null} />))}
               <div ref={end} />
             </div></div>
-            <Composer bot={bot} busy={busy} onSend={send} onStop={() => abort.current?.abort()} />
+            <Composer bot={bot} busy={busy} onSend={send} onStop={() => abort.current?.abort()} bots={bots} skills={skillList} />
           </>)}
         </>)}
       </main>

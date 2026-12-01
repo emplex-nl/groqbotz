@@ -12,6 +12,8 @@ Built by [Emplex](https://emplex.nl). MIT licensed. The interface is in Dutch; t
 - **Teamwork**: bots know each other and can ask another bot for help.
 - **Bots that build bots**: a bot can create new bots and edit the ones it made itself, never the others.
 - **Planned tasks**: "every morning at 8:00 …", "in 20 minutes …". One-off, daily, weekly or every N minutes. The result lands in the chat, with a push notification.
+- **Skills**: real skill packs. A bot sees each skill's name and description and loads the full procedure only when a task calls for it. 20 are built in; write your own in the Marketplace.
+- **`@` and `$` in chat**: type `@` to tag another bot (it gets consulted for that message) and `$` to call a skill directly.
 - **Marketplace**: 18 ready-made bots, 20 skills and 64 MCP servers (Google Workspace, Notion, Linear, Stripe, GitHub and more), plus your own skills and MCP servers. MCP sign-in uses OAuth 2.1 with dynamic client registration and PKCE.
 - **Browser**: with a Browserbase key each bot gets its own cloud browser. You watch it live in the bot's settings and can click and type yourself, for example to sign in.
 - **Run scripts**: a bot can execute code (Python, JavaScript, SQL and more) in a sandbox to calculate, process data and test what it writes.
@@ -104,7 +106,7 @@ flowchart LR
 
 - **Next.js 15 App Router**, React 19, [Lobe UI](https://ui.lobehub.com) for the components. The page is one client app (`components/App.jsx`); everything else is API routes.
 - **One answer = one turn** (`lib/turn.js`): build the bot's tools, call Groq with streaming, run the tool calls, repeat up to five rounds. The chat route streams it to the browser as NDJSON; the cron route runs the same turn with nobody watching.
-- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, `run_script`, `web_search` / `web_fetch`, and every tool of the MCP servers switched on for it.
+- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `use_skill`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, `run_script`, `web_search` / `web_fetch`, and every tool of the MCP servers switched on for it.
 - **MCP client** (`lib/mcp.js`): Streamable HTTP, https only, private addresses refused, tool schemas trimmed to keep requests small. **OAuth** in `lib/oauth.js`.
 - **Browser** (`lib/browser.js`): Browserbase REST for sessions and the live view, plain Chrome DevTools Protocol over a WebSocket to drive the page. No Playwright.
 - **Data** (`lib/db.js`): tables `bots`, `chats`, `messages`, `addons`, `tasks`, `browsers`, `push_subs`, `app_config`. Every row belongs to a Clerk user id; every route checks it.

@@ -49,7 +49,7 @@ export default function Shop({ bots, addons, tab, onTab: setTab, forBot, onBack,
   const remove = async (a) => { if (!confirm(`"${a.name}" verwijderen?`)) return; try { await api(`/api/addons/${a.id}`, { method: 'DELETE' }); await onAddonsChanged(); } catch (e) { toast.error(e.message); } };
   const saveCustom = async () => {
     const c = custom;
-    const r = await addAddon(c.kind === 'mcp' ? { kind: 'mcp', name: c.name, description: 'Eigen MCP-server', icon: '', url: c.url, auth: c.auth } : { kind: 'skill', name: c.name, description: 'Eigen skill', icon: '', prompt: c.prompt }, 'custom');
+    const r = await addAddon(c.kind === 'mcp' ? { kind: 'mcp', name: c.name, description: 'Eigen MCP-server', icon: '', url: c.url, auth: c.auth } : { kind: 'skill', name: c.name, description: c.description || 'Eigen skill', icon: '', prompt: c.prompt }, 'custom');
     if (r === true) setCustom(null); else if (r !== 'redirect') toast.error(r.message);
   };
 
@@ -69,7 +69,7 @@ export default function Shop({ bots, addons, tab, onTab: setTab, forBot, onBack,
     skills: (<>
       {skills.length ? <div className="shopgrid">{skills.map((s) => <Card key={s.slug} icon={<AddonIcon icon={s.icon} kind="skill" />} title={s.name} desc={s.description}
         action={mine(s.slug) ? added : <Button size="small" type="primary" loading={busy === s.slug} icon={<Plus size={14} />} onClick={async () => { const r = await addAddon({ kind: 'skill', ...s }, s.slug); if (r !== true) toast.error(r.message); }}>Toevoegen</Button>} />)}</div> : none}
-      <Button block style={{ marginTop: 12 }} icon={<Plus size={14} />} onClick={() => setCustom({ kind: 'skill', name: '', prompt: '' })}>Eigen skill maken</Button>
+      <Button block style={{ marginTop: 12 }} icon={<Plus size={14} />} onClick={() => setCustom({ kind: 'skill', name: '', description: '', prompt: '' })}>Eigen skill maken</Button>
     </>),
     mcp: (<>
       {mcps.length ? MCP_GROUPS.map((g) => {
@@ -113,7 +113,7 @@ export default function Shop({ bots, addons, tab, onTab: setTab, forBot, onBack,
               <Input value={custom.url} onChange={(e) => setCustom((p) => ({ ...p, url: val(e) }))} placeholder="https://voorbeeld.nl/mcp" />
               <Input type="password" value={custom.auth} onChange={(e) => setCustom((p) => ({ ...p, auth: val(e) }))} placeholder="Token (optioneel)" autoComplete="off" />
               <div className="seth">De server moet via https bereikbaar zijn (Streamable HTTP). Vraagt de server om inloggen (OAuth), dan ga je vanzelf naar de inlogpagina. Een token wordt als Bearer meegestuurd.</div>
-            </>) : <TextArea value={custom.prompt} onChange={(e) => setCustom((p) => ({ ...p, prompt: val(e) }))} placeholder="Instructies die de bot erbij krijgt" autoSize={{ minRows: 5, maxRows: 12 }} maxLength={3000} />}
+            </>) : <><Input value={custom.description} onChange={(e) => setCustom((p) => ({ ...p, description: val(e) }))} placeholder="Wanneer gebruikt de bot deze skill? (één zin)" maxLength={160} /><TextArea value={custom.prompt} onChange={(e) => setCustom((p) => ({ ...p, prompt: val(e) }))} placeholder={'De werkwijze, stap voor stap. De bot laadt dit pas als hij de skill gebruikt.\n1. …\n2. …'} autoSize={{ minRows: 5, maxRows: 12 }} maxLength={3000} /></>}
           </div>)}
       </Modal>
       <Modal open={!!ask} title={ask ? `${ask.m.name} verbinden` : ''} okText="Verbinden" cancelText="Annuleren" confirmLoading={!!ask && busy === ask.m.slug} width={500}
