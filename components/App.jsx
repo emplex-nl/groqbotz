@@ -60,7 +60,7 @@ function Composer({ bot, busy, onSend, onStop, autoFocus }) {
 }
 
 // App mark: logo + name. Used on top of the sidebar and as the title of the mobile drawer.
-const Brand = () => <span className="brandmark"><AgentAvatar shape="lobot" color="gray" size={26} />groqbotz</span>;
+const Brand = () => <span className="brandmark"><AgentAvatar shape="lobot" color="gray" size={26} animated followPointer />groqbotz</span>;
 
 function Sidebar({ bots, bot, view, theme, setTheme, inDrawer, unread, push, onPush, onBot, onNewBot, onMarket, onCollapse }) {
   return (

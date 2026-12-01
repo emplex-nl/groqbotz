@@ -88,7 +88,7 @@ export default function Settings({ bot, addons, botCount, autoAdd, onBack, onSav
     kunnen: (<>
       <div className="setcard">
         <Row title="Samenwerken met andere bots" hint="Deze bot kent je andere bots en kan ze om hulp vragen."><Switch checked={f.config.team !== false} onChange={(on) => cfg('team', on)} /></Row>
-        <Row title="Zoeken op het web" hint={oss ? 'Zoekt actuele informatie op wanneer dat nodig is.' : 'Alleen beschikbaar met een GPT-OSS-model.'}><Switch checked={!!f.config.web && oss} disabled={!oss} onChange={(on) => cfg('web', on)} /></Row>
+        <Row title="Zoeken op het web" hint="Zoekt actuele informatie op en leest webpagina's wanneer dat nodig is. Werkt met elk model."><Switch checked={!!f.config.web} onChange={(on) => cfg('web', on)} /></Row>
         <Row title="Run scripts" hint="Kan zelf code uitvoeren (Python, JavaScript en meer) om te rekenen, data te verwerken en code te testen."><Switch checked={!!f.config.scripts} onChange={(on) => cfg('scripts', on)} /></Row>
         <Row title="Bots maken" hint="Kan nieuwe bots maken en alleen de bots aanpassen die hij zelf maakte."><Switch checked={f.config.build !== false} onChange={(on) => cfg('build', on)} /></Row>
         <Row title="Taken plannen" hint="Kan iets later of herhaald uitvoeren, zoals een herinnering of dagelijks overzicht."><Switch checked={f.config.tasks !== false} onChange={(on) => cfg('tasks', on)} /></Row>

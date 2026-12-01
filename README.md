@@ -15,7 +15,7 @@ Built by [Emplex](https://emplex.nl). MIT licensed. The interface is in Dutch; t
 - **Marketplace**: 18 ready-made bots, 20 skills and 64 MCP servers (Google Workspace, Notion, Linear, Stripe, GitHub and more), plus your own skills and MCP servers. MCP sign-in uses OAuth 2.1 with dynamic client registration and PKCE.
 - **Browser**: with a Browserbase key each bot gets its own cloud browser. You watch it live in the bot's settings and can click and type yourself, for example to sign in.
 - **Run scripts**: a bot can execute code (Python, JavaScript, SQL and more) in a sandbox to calculate, process data and test what it writes.
-- **Web search** on the GPT-OSS models, **voice input** through Groq Whisper.
+- **Web search** and page reading on every model (keyless, through Exa's public MCP server), **voice input** through Groq Whisper.
 - **Installable app (PWA)** with push notifications, light and dark theme.
 
 ## What it costs
@@ -79,7 +79,7 @@ The models a bot can pick are a plain list in `lib/models.js`. Change it there, 
 ]
 ```
 
-A `value` starting with `openrouter:` goes to OpenRouter (any model id from [openrouter.ai/models](https://openrouter.ai/models)); everything else goes to Groq. The first entry is the default for new bots. The built-in list has three free Groq models, three free OpenRouter models, three cheap and three mid-priced ones. Free OpenRouter models are rate-limited and sometimes busy; paid ones need credits on your OpenRouter account. Web search only works on Groq's GPT-OSS models.
+A `value` starting with `openrouter:` goes to OpenRouter (any model id from [openrouter.ai/models](https://openrouter.ai/models)); everything else goes to Groq. The first entry is the default for new bots. The built-in list has three free Groq models, three free OpenRouter models, three cheap and three mid-priced ones. Free OpenRouter models are rate-limited and sometimes busy; paid ones need credits on your OpenRouter account. Web search works on every model.
 
 ### Planned tasks need a timer
 
@@ -104,7 +104,7 @@ flowchart LR
 
 - **Next.js 15 App Router**, React 19, [Lobe UI](https://ui.lobehub.com) for the components. The page is one client app (`components/App.jsx`); everything else is API routes.
 - **One answer = one turn** (`lib/turn.js`): build the bot's tools, call Groq with streaming, run the tool calls, repeat up to five rounds. The chat route streams it to the browser as NDJSON; the cron route runs the same turn with nobody watching.
-- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, `run_script`, Groq's built-in web search, and every tool of the MCP servers switched on for it.
+- **Tools a bot can have**: `ask_bot`, `create_bot` / `update_bot`, `schedule_task` / `list_tasks` / `cancel_task`, `browser_open` / `browser_read` / `browser_click` / `browser_type`, `run_script`, `web_search` / `web_fetch`, and every tool of the MCP servers switched on for it.
 - **MCP client** (`lib/mcp.js`): Streamable HTTP, https only, private addresses refused, tool schemas trimmed to keep requests small. **OAuth** in `lib/oauth.js`.
 - **Browser** (`lib/browser.js`): Browserbase REST for sessions and the live view, plain Chrome DevTools Protocol over a WebSocket to drive the page. No Playwright.
 - **Data** (`lib/db.js`): tables `bots`, `chats`, `messages`, `addons`, `tasks`, `browsers`, `push_subs`, `app_config`. Every row belongs to a Clerk user id; every route checks it.
