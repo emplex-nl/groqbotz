@@ -1,11 +1,11 @@
 'use client';
 
-import { ActionIcon, AgentAvatarPicker, Button, Input, Select, Switch, Tabs, Tag, Text, TextArea, parseAgentAvatar, stringifyAgentAvatar, toast } from '@lobehub/ui';
+import { ActionIcon, AgentAvatarPicker, Button, Input, Select, Switch, Tabs, Tag, Text, TextArea, parseAgentAvatar, stringifyAgentAvatar } from '@lobehub/ui';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MODELS } from '@/lib/models';
 import { AddonIcon } from './icons';
-import { BotFace, DEFAULT_AVATAR, api, val } from './parts';
+import { toast, BotFace, DEFAULT_AVATAR, api, val } from './parts';
 
 const Row = ({ title, hint, stack, children }) => (
   <div className={`setrow${stack ? ' stack' : ''}`}><div className="settx"><div className="sett">{title}</div>{hint && <div className="seth">{hint}</div>}</div><div className="setc">{children}</div></div>

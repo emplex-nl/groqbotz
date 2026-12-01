@@ -1,7 +1,11 @@
 'use client';
 
 import { AgentAvatar, parseAgentAvatar, stringifyAgentAvatar } from '@lobehub/ui';
+import { toast as ding } from '@yusufceng1z/ding-react';
 import { DEFAULT_MODEL } from '@/lib/models';
+
+// In-app notifications (ding), shown at the top. Errors close by themselves too.
+export const toast = { success: (m) => ding.success(String(m)), error: (m) => ding.error(String(m), { duration: 7000 }), info: (m) => ding.info(String(m)) };
 
 export const val = (e) => (e && e.target ? e.target.value : e ?? '');
 export const api = async (url, opts) => {

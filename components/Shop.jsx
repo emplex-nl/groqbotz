@@ -1,11 +1,11 @@
 'use client';
 
-import { ActionIcon, Button, Empty, Input, Modal, SearchBar, Switch, Tabs, Tag, Text, TextArea, toast } from '@lobehub/ui';
+import { ActionIcon, Button, Empty, Input, Modal, SearchBar, Switch, Tabs, Tag, Text, TextArea } from '@lobehub/ui';
 import { ArrowLeft, Check, KeyRound, LogIn, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { MCP_GROUPS, SHOP_AGENTS, SHOP_MCPS, SHOP_SKILLS } from '@/lib/catalog';
 import { AddonIcon } from './icons';
-import { BotFace, api, val } from './parts';
+import { toast, BotFace, api, val } from './parts';
 
 const Card = ({ icon, title, desc, action }) => (
   <div className="shopcard"><div className="shopicon">{icon}</div><div className="shoptx"><div className="sett">{title}</div><div className="seth">{desc}</div></div><div>{action}</div></div>

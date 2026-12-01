@@ -1,15 +1,16 @@
 'use client';
 
 import { UserButton } from '@clerk/nextjs';
-import { ActionIcon, AgentAvatar, Button, ConfigProvider, CopyButton, Drawer, Empty, Skeleton, Tag, TextArea, ToastHost, Tooltip, toast } from '@lobehub/ui';
+import { ActionIcon, AgentAvatar, Button, ConfigProvider, CopyButton, Drawer, Empty, Skeleton, Tag, TextArea, Tooltip } from '@lobehub/ui';
 import { ChatItem } from '@lobehub/ui/chat';
 import { ArrowUp, Menu, Mic, Moon, PanelLeftClose, Plus, Settings2, Square, SquarePen, Store, Sun, Globe, Clock, Bot, Plug, Bell, BellOff } from 'lucide-react';
 import { motion } from 'motion/react';
+import { Toaster } from '@yusufceng1z/ding-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SUGGESTIONS } from '@/lib/models';
 import Settings from './Settings';
 import Shop from './Shop';
-import { BotFace, EMPTY_BOT, api, val } from './parts';
+import { toast, BotFace, EMPTY_BOT, api, val } from './parts';
 
 // The model's web search leaves citation marks like 【1†L8-L10】 in the text; they mean nothing to the reader.
 const tidy = (t) => String(t || '').replace(/【[^】]*】/g, '').replace(/ +([.,;:!?])/g, '$1');
@@ -291,7 +292,7 @@ function Shell() {
           </>)}
         </>)}
       </main>
-      <ToastHost />
+      <Toaster position="top-center" theme={theme === "light" ? "light" : "dark"} />
     </div>
   );
 }
