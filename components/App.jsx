@@ -11,6 +11,7 @@ import { SUGGESTIONS } from '@/lib/models';
 import Settings from './Settings';
 import Shop from './Shop';
 import { AddonIcon } from './icons';
+import { useKeyboardViewport } from './keyboard';
 import { toast, BotFace, EMPTY_BOT, api, val } from './parts';
 
 // The model's web search leaves citation marks like 【1†L8-L10】 in the text; they mean nothing to the reader.
@@ -143,7 +144,11 @@ function Shell() {
 
   useEffect(() => { setTheme(localStorage.getItem('groqbotz-theme') || 'dark'); setCollapsed(localStorage.getItem('groqbotz-side') === 'closed'); if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {}); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('groqbotz-theme', theme); document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff'); }, [theme]);
-  useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs]);
+  // Scroll the message list itself (not the page): scrollIntoView would also move the document on iOS.
+  const toEnd = useCallback(() => { const box = end.current?.closest('.msgs'); if (box) box.scrollTop = box.scrollHeight; }, []);
+  useEffect(() => { toEnd(); }, [msgs, toEnd]);
+  // Keyboard up: the list shrinks above the composer, so jump to the latest message (after the resize lands).
+  useKeyboardViewport(useCallback(() => requestAnimationFrame(toEnd), [toEnd]));
 
   const loadAddons = useCallback(async () => { try { setAddons((await api('/api/addons')).addons); } catch (e) { toast.error(e.message); } }, []);
   useEffect(() => {

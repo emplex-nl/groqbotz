@@ -9,8 +9,9 @@ export const metadata = {
   appleWebApp: { capable: true, title: 'groqbotz', statusBarStyle: 'default' },
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
 };
+// interactiveWidget resizes-content: on Android the keyboard shrinks the page, so the composer stays above it.
 // maximumScale + userScalable off: no zoom on double tap or when an input gets focus.
-export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', themeColor: '#000000' };
+export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', interactiveWidget: 'resizes-content', themeColor: '#000000' };
 export const dynamic = 'force-dynamic';
 
 export default function RootLayout({ children }) {

@@ -9,7 +9,7 @@ body{background:var(--lobe-color-bg-layout,#000);color:var(--lobe-color-text,#ee
 /* 16px in fields: iOS zooms in on anything smaller */
 input,textarea,select{font-size:16px!important}
 :root{--gb-line:var(--lobe-color-border-secondary,rgba(128,128,128,.18));--gb-soft:var(--lobe-color-fill-tertiary,rgba(128,128,128,.1));--gb-softer:var(--lobe-color-fill-quaternary,rgba(128,128,128,.06))}
-.shell{display:grid;grid-template-columns:264px minmax(0,1fr);height:100dvh}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);height:100dvh;height:var(--app-h,100dvh);position:fixed;left:0;right:0;top:var(--app-top,0)}
 .side{display:flex;flex-direction:column;min-height:0;background:var(--gb-softer)}
 .side-in{display:flex;flex-direction:column;min-height:0;height:100%}
 .brand{display:flex;align-items:center;gap:10px;padding:12px 10px 4px 16px}
@@ -29,7 +29,7 @@ input,textarea,select{font-size:16px!important}
 .foot{display:flex;align-items:center;gap:8px;padding:10px 8px calc(12px + env(safe-area-inset-bottom)) 12px}
 .shell.collapsed{grid-template-columns:minmax(0,1fr)}.shell.collapsed .side{display:none}.shell.collapsed .burger{display:inline-flex}
 .shell.collapsed .pagehead{padding-left:56px}
-.main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100dvh;position:relative}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;position:relative}
 .top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;min-height:54px}
 .top .who{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .top .who .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -92,6 +92,9 @@ input,textarea,select{font-size:16px!important}
 [data-theme=dark] .top,[data-theme=dark] .pagehead{background:#000}
 .composer{flex:none}
 .composer{position:relative}
+/* Keyboard open (html.kb, set by useKeyboardViewport): the keyboard covers the home indicator, so no safe-area gap under the composer. */
+html.kb .composer{padding-bottom:8px}
+html,body{overflow:hidden}
 .sugg{position:absolute;left:14px;right:14px;bottom:calc(100% + 6px);z-index:6;border:1px solid var(--gb-line);border-radius:16px;padding:5px;background:var(--lobe-color-bg-elevated,#fff);box-shadow:0 8px 28px rgba(0,0,0,.28)}
 [data-theme=dark] .sugg{background:#141414}
 .home .sugg{left:0;right:0;text-align:left}
